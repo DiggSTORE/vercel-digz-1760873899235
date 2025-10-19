@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Menarik dengan Animasi Smooth</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Section 1: Ucapan Selamat Datang -->
+    <section id="section1">
+        <h1>Selamat Datang di Website Kami!</h1>
+        <p>Selamat datang dan nikmati pengalaman menarik di situs ini. Kami siap memberikan fitur terbaik untuk Anda.</p>
+    </section>
+
+    <!-- Section 2: 5 Menu/Fitur VIP -->
+    <section id="section2">
+        <h2>Fitur VIP Eksklusif</h2>
+        <div class="vip-menu">
+            <div class="vip-item">Fitur 1: Akses Premium</div>
+            <div class="vip-item">Fitur 2: Dukungan 24/7</div>
+            <div class="vip-item">Fitur 3: Bonus Ekstra</div>
+            <div class="vip-item">Fitur 4: Konten VIP</div>
+            <div class="vip-item">Fitur 5: Hadiah Spesial</div>
+        </div>
+    </section>
+
+    <!-- Section 3: 5 Menu/Fitur Media Sosial -->
+    <section id="section3">
+        <h2>Menu Media Sosial</h2>
+        <div class="social-menu">
+            <div class="social-item">Instagram</div>
+            <div class="social-item">Twitter</div>
+            <div class="social-item">Facebook</div>
+            <div class="social-item">LinkedIn</div>
+            <div class="social-item">YouTube</div>
+        </div>
+    </section>
+
+    <!-- Section 4: Gallery -->
+    <section id="section4">
+        <h2>Gallery Foto</h2>
+        <div class="gallery">
+            <img src="https://via.placeholder.com/200?text=Gambar+1" alt="Gambar 1">
+            <img src="https://via.placeholder.com/200?text=Gambar+2" alt="Gambar 2">
+            <img src="https://via.placeholder.com/200?text=Gambar+3" alt="Gambar 3">
+            <img src="https://via.placeholder.com/200?text=Gambar+4" alt="Gambar 4">
+        </div>
+    </section>
+
+    <!-- Section 5: Menu 5 Musik -->
+    <section id="section5">
+        <h2>Menu Musik</h2>
+        <div class="music-menu">
+            <div class="music-item" onclick="showPopup('Musik 1')">Musik 1: Lagu Relaksasi</div>
+            <div class="music-item" onclick="showPopup('Musik 2')">Musik 2: Lagu Energi</div>
+            <div class="music-item" onclick="showPopup('Musik 3')">Musik 3: Lagu Romantis</div>
+            <div class="music-item" onclick="showPopup('Musik 4')">Musik 4: Lagu Populer</div>
+            <div class="music-item" onclick="showPopup('Musik 5')">Musik 5: Lagu Klasik</div>
+        </div>
+        <!-- Pop-up untuk mengubah musik -->
+        <div id="popup" class="popup">
+            <div class="popup-content">
+                <h3>Mengubah Musik</h3>
+                <p>Klik untuk mengubah musik ini. Pilih opsi baru:</p>
+                <button onclick="changeMusic('Baru 1')">Opsi 1</button>
+                <button onclick="changeMusic('Baru 2')">Opsi 2</button>
+                <button onclick="hidePopup()">Batal</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function showPopup(musicName) {
+            const popup = document.getElementById('popup');
+            popup.style.display = 'flex';  // Tampilkan pop-up dengan animasi
+            document.getElementById('popup').querySelector('h3').innerText = `Mengubah ${musicName}?`;
+        }
+
+        function hidePopup() {
+            const popup = document.getElementById('popup');
+            popup.style.opacity = '0';  // Animasi fade-out
+            setTimeout(() => { popup.style.display = 'none'; popup.style.opacity = '1'; }, 500);
+        }
+
+        function changeMusic(option) {
+            alert(`Musik diubah ke: ${option}`);  // Sederhana, bisa diganti dengan fungsi lebih kompleks
+            hidePopup();  // Sembunyikan pop-up setelah perubahan
+        }
+    </script>
+</body>
+</html>
